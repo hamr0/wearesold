@@ -141,8 +141,15 @@ chrome.webRequest.onBeforeRequest.addListener(
             count: 1,
             firstSeen: Date.now()
           };
-          data.total++;
         }
+
+        // Count unique company names for badge
+        var companies = {};
+        var doms = Object.keys(data.brokers);
+        for (var i = 0; i < doms.length; i++) {
+          companies[data.brokers[doms[i]].name] = true;
+        }
+        data.total = Object.keys(companies).length;
 
         var obj = {};
         obj[key] = data;

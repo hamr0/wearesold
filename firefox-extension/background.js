@@ -124,8 +124,15 @@ function recordBroker(tabId, url) {
         count: 1,
         firstSeen: Date.now()
       };
-      data.total++;
     }
+
+    // Count unique company names for badge
+    var companies = {};
+    var doms = Object.keys(data.brokers);
+    for (var i = 0; i < doms.length; i++) {
+      companies[data.brokers[doms[i]].name] = true;
+    }
+    data.total = Object.keys(companies).length;
 
     tabData[tabId] = data;
     updateBadge(tabId, data.total);
